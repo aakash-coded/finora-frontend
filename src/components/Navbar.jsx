@@ -9,7 +9,8 @@ import {
   User, 
   Settings, 
   LogOut,
-  CheckCheck
+  CheckCheck,
+  Menu
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { logout } from '../store/slices/authSlice';
@@ -21,7 +22,7 @@ import {
 } from '../store/slices/notificationsSlice';
 import api from '../utils/api';
 
-const Navbar = () => {
+const Navbar = ({ onMenuToggle }) => {
   const { theme, toggleTheme } = useTheme();
   const dispatch = useDispatch();
   const location = useLocation();
@@ -123,10 +124,18 @@ const Navbar = () => {
       className="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-zinc-800 transition-colors duration-200 sticky top-0 z-40 bg-opacity-80 backdrop-blur-md"
       style={{ backgroundColor: 'var(--bg-secondary)' }}
     >
-      {/* Title */}
-      <h1 className="font-heading font-bold text-xl text-slate-800 dark:text-white">
-        {getPageTitle()}
-      </h1>
+      {/* Title & Hamburger */}
+      <div className="flex items-center gap-3">
+        <button
+          onClick={onMenuToggle}
+          className="p-2 -ml-2 rounded-xl text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors md:hidden cursor-pointer"
+        >
+          <Menu size={20} />
+        </button>
+        <h1 className="font-heading font-bold text-xl text-slate-800 dark:text-white truncate max-w-[180px] sm:max-w-none">
+          {getPageTitle()}
+        </h1>
+      </div>
 
       {/* Action Area */}
       <div className="flex items-center gap-6">

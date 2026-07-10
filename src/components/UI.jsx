@@ -77,7 +77,7 @@ export const Toast = ({ message, type = 'success', onClose }) => {
       initial={{ opacity: 0, y: 50, scale: 0.9 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 20, scale: 0.9 }}
-      className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl shadow-xl font-medium text-sm ${bgClasses[type]}`}
+      className={`fixed bottom-6 left-6 right-6 sm:left-auto sm:right-6 z-50 flex items-center justify-between sm:justify-start gap-3 px-5 py-3 rounded-2xl shadow-xl font-medium text-sm ${bgClasses[type]}`}
     >
       <span>{message}</span>
       <button onClick={onClose} className="p-0.5 rounded hover:bg-black/10 cursor-pointer">

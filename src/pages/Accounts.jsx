@@ -157,7 +157,7 @@ const Accounts = () => {
 
       {/* Accounts Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <LoadingSkeleton className="h-40 rounded-2xl" />
           <LoadingSkeleton className="h-40 rounded-2xl" />
           <LoadingSkeleton className="h-40 rounded-2xl" />
@@ -172,7 +172,7 @@ const Accounts = () => {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {accounts.map((acc) => (
             <div key={acc.id} className="card-theme p-6 space-y-4 flex flex-col justify-between group relative overflow-hidden">
               <div className="flex items-start justify-between gap-4">

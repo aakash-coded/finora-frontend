@@ -253,7 +253,7 @@ const Dashboard = () => {
       </div>
 
       {/* KPI Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         {/* Total Balance */}
         <div className="card-theme p-6 flex items-center justify-between">
           <div className="space-y-1">

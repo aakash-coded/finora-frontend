@@ -196,7 +196,7 @@ const Savings = () => {
 
       {/* Savings Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <LoadingSkeleton className="h-44 rounded-2xl" />
           <LoadingSkeleton className="h-44 rounded-2xl" />
           <LoadingSkeleton className="h-44 rounded-2xl" />
@@ -211,7 +211,7 @@ const Savings = () => {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {savingsGoals.map((goal) => {
             const current = parseFloat(goal.current_amount);
             const target = parseFloat(goal.target_amount);

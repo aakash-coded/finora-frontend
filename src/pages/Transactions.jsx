@@ -281,7 +281,7 @@ const Transactions = () => {
 
       {/* Advanced Filters Panel */}
       {showFilters && (
-        <div className="card-theme p-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="card-theme p-4 md:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Transaction Type</label>
             <select
