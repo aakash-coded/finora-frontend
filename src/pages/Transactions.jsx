@@ -164,7 +164,9 @@ const Transactions = () => {
     const postData = new FormData();
     postData.append('type', formData.type);
     postData.append('account', formData.account);
-    postData.append('category', formData.category);
+    if (formData.category) {
+      postData.append('category', formData.category);
+    }
     postData.append('amount', formData.amount);
     postData.append('date', formData.date);
     if (formData.time) postData.append('time', formData.time);

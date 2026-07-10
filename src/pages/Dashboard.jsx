@@ -135,15 +135,18 @@ const Dashboard = () => {
     setTxError(null);
     try {
       const tags = txData.tag_names ? txData.tag_names.split(',').map(t => t.trim()).filter(Boolean) : [];
-      await api.post('transactions/', {
+      const payload = {
         account: txData.account,
-        category: txData.category,
         amount: parseFloat(txData.amount),
         type: txFormType,
         date: txData.date,
         notes: txData.notes,
         tag_names: tags
-      });
+      };
+      if (txData.category) {
+        payload.category = txData.category;
+      }
+      await api.post('transactions/', payload);
       
       // Reset & Reload
       setIsTxModalOpen(false);

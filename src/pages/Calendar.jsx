@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -8,9 +8,11 @@ import {
   Calendar as CalendarIcon
 } from 'lucide-react';
 import api from '../utils/api';
+import { setTransactions } from '../store/slices/transactionsSlice';
 import { Modal } from '../components/UI';
 
 const CalendarPage = () => {
+  const dispatch = useDispatch();
   const { transactions } = useSelector((state) => state.transactions);
   
   // Active calendar date
@@ -18,6 +20,18 @@ const CalendarPage = () => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedDateTxs, setSelectedDateTxs] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    const fetchTransactions = async () => {
+      try {
+        const res = await api.get('transactions/');
+        dispatch(setTransactions(res.data));
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchTransactions();
+  }, [dispatch]);
 
   // Group transactions by date string YYYY-MM-DD
   const txsByDate = {};

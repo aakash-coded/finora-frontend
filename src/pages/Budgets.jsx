@@ -24,6 +24,7 @@ import {
   updateBudget,
   deleteBudget
 } from '../store/slices/budgetsSlice';
+import { setCategories } from '../store/slices/transactionsSlice';
 import { Modal, LoadingSkeleton, Toast } from '../components/UI';
 
 const Budgets = () => {
@@ -64,8 +65,18 @@ const Budgets = () => {
     }
   };
 
+  const fetchCategories = async () => {
+    try {
+      const catRes = await api.get('transactions/categories/');
+      dispatch(setCategories(catRes.data));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
     fetchBudgets();
+    fetchCategories();
   }, []);
 
   const handleOpenAdd = () => {
